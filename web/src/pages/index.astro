@@ -1,0 +1,82 @@
+---
+export const prerender = true;
+
+import { getCollection } from 'astro:content';
+import yaml from 'js-yaml';
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/islands/ThemeToggle';
+import HeroSection from '../components/islands/HeroSection';
+import StickyNav from '../components/islands/StickyNav';
+import About from '../components/sections/About.astro';
+import ExperienceSection from '../components/islands/ExperienceSection';
+import MediaSection from '../components/islands/MediaSection';
+import Contact from '../components/sections/Contact.astro';
+
+// Load singletons (read YAML directly)
+const contentDir = join(process.cwd(), 'src/content');
+
+const hero = yaml.load(readFileSync(join(contentDir, 'hero.yaml'), 'utf-8')) as {
+  name: string;
+  nickname: string;
+  intro: string;
+  photo: string;
+};
+
+const bio = yaml.load(readFileSync(join(contentDir, 'bio.yaml'), 'utf-8')) as {
+  paragraphs: string[];
+  photo: string;
+  photoAlt: string;
+  photoCaption: string | null;
+};
+
+const contact = yaml.load(readFileSync(join(contentDir, 'contact.yaml'), 'utf-8')) as {
+  invitation: string;
+  email: string;
+  phone: string | null;
+};
+
+const siteSettings = yaml.load(readFileSync(join(contentDir, 'site-settings.yaml'), 'utf-8')) as {
+  title: string;
+  description: string;
+  ogImage: string;
+};
+
+// Load collections
+const rolesCollection = await getCollection('roles');
+const educationCollection = await getCollection('education');
+const publicationsCollection = await getCollection('publications');
+const socialLinksCollection = await getCollection('socialLinks');
+
+// Transform data for components
+const roles = rolesCollection.map((r) => ({ id: r.id, ...r.data }));
+const education = educationCollection.map((e) => ({ id: e.id, ...e.data }));
+const publications = publicationsCollection.map((p) => ({ id: p.id, ...p.data }));
+const socialLinks = socialLinksCollection
+  .map((s) => ({ id: s.id, ...s.data }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+// Navigation sections
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'media', label: 'Media' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<BaseLayout
+  title={siteSettings.title}
+  description={siteSettings.description}
+  ogImage={siteSettings.ogImage}
+  thumbnail={hero.photo}
+>
+  <ThemeToggle client:load />
+  <StickyNav name="Tas" sections={sections} client:load />
+  <HeroSection hero={hero} socialLinks={socialLinks} sections={sections} client:load />
+  <About bio={bio} />
+  <ExperienceSection roles={roles} education={education} client:visible />
+  <MediaSection publications={publications} client:visible />
+  <Contact contact={contact} socialLinks={socialLinks} />
+</BaseLayout>
