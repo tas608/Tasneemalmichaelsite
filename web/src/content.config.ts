@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const roles = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '*.yaml', base: './src/content/roles' }),
   schema: z.object({
     title: z.string(),
     organization: z.string(),
@@ -15,7 +17,7 @@ const roles = defineCollection({
 });
 
 const education = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '*.yaml', base: './src/content/education' }),
   schema: z.object({
     degree: z.string(),
     institution: z.string(),
@@ -25,7 +27,7 @@ const education = defineCollection({
 });
 
 const publications = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '*.yaml', base: './src/content/publications' }),
   schema: z.object({
     title: z.string(),
     source: z.string(),
@@ -37,7 +39,7 @@ const publications = defineCollection({
 });
 
 const socialLinks = defineCollection({
-  type: 'data',
+  loader: glob({ pattern: '*.yaml', base: './src/content/socialLinks' }),
   schema: z.object({
     platform: z.enum(['linkedin', 'instagram', 'facebook', 'x', 'bluesky', 'threads', 'tiktok', 'youtube', 'medium', 'substack', 'github', 'website']),
     label: z.string(),

@@ -43,11 +43,13 @@ const siteSettings = yaml.load(readFileSync(join(contentDir, 'site-settings.yaml
   ogImage: string;
 };
 
-// Load collections
-const rolesCollection = await getCollection('roles');
-const educationCollection = await getCollection('education');
-const publicationsCollection = await getCollection('publications');
-const socialLinksCollection = await getCollection('socialLinks');
+// Load collections, sorted by id so ties in the components' sorts don't
+// depend on the order the loader reads files
+const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
+const rolesCollection = (await getCollection('roles')).sort(byId);
+const educationCollection = (await getCollection('education')).sort(byId);
+const publicationsCollection = (await getCollection('publications')).sort(byId);
+const socialLinksCollection = (await getCollection('socialLinks')).sort(byId);
 
 // Transform data for components
 const roles = rolesCollection.map((r) => ({ id: r.id, ...r.data }));

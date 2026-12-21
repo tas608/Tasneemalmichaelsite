@@ -9,18 +9,18 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
-    "@astrojs/sitemap": "^3.7.0",
-    "@astrojs/vercel": "^9.0.4",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.3",
     "@fontsource-variable/dm-sans": "^5.2.8",
     "@fontsource/ibm-plex-mono": "^5.2.7",
-    "@keystatic/astro": "^5.0.6",
+    "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.5.48",
     "@tailwindcss/vite": "^4.1.18",
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
     "@vercel/analytics": "^1.6.1",
-    "astro": "^5.16.14",
+    "astro": "^7.5.3",
     "js-yaml": "^4.1.1",
     "lucide-react": "^0.562.0",
     "react": "^19.2.3",
@@ -30,6 +30,6 @@
   "devDependencies": {
     "@playwright/test": "^1.58.0",
     "@types/js-yaml": "^4.0.9",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   }
 }
