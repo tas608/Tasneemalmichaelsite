@@ -6,7 +6,7 @@ export default config({
     pathPrefix: import.meta.env.PROD ? 'web' : undefined,
   },
   cloud: {
-    project: 'bnmy/tasneem-a',
+    project: 'tasneem/tasneemalmichaelsite',
   },
 
   collections: {
